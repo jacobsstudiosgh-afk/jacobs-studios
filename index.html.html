@@ -1,0 +1,1314 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Jacobs Studios — Event & Wedding Photography</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --ink: #0a0a0a;
+    --obsidian: #111111;
+    --charcoal: #1c1c1e;
+    --smoke: #2a2a2d;
+    --ash: #3d3d40;
+    --silver: #9a9a9f;
+    --bone: #c8c0b4;
+    --cream: #e8e0d4;
+    --gold: #c9a96e;
+    --gold-light: #e2c99a;
+    --white: #f5f2ee;
+    --serif: 'Cormorant Garamond', Georgia, serif;
+    --sans: 'Montserrat', sans-serif;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--ink);
+    color: var(--cream);
+    font-family: var(--sans);
+    font-weight: 300;
+    overflow-x: hidden;
+    cursor: none;
+  }
+
+  /* Custom cursor */
+  .cursor {
+    width: 8px; height: 8px;
+    background: var(--gold);
+    border-radius: 50%;
+    position: fixed;
+    top: 0; left: 0;
+    pointer-events: none;
+    z-index: 9999;
+    transition: transform 0.15s ease;
+    transform: translate(-50%, -50%);
+  }
+  .cursor-ring {
+    width: 36px; height: 36px;
+    border: 1px solid rgba(201,169,110,0.5);
+    border-radius: 50%;
+    position: fixed;
+    top: 0; left: 0;
+    pointer-events: none;
+    z-index: 9998;
+    transition: all 0.25s ease;
+    transform: translate(-50%, -50%);
+  }
+  body:hover .cursor { opacity: 1; }
+  a:hover ~ .cursor, button:hover ~ .cursor { transform: translate(-50%, -50%) scale(2.5); }
+
+  /* Noise overlay */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='1'/%3E%3C/svg%3E");
+    opacity: 0.035;
+    pointer-events: none;
+    z-index: 9990;
+  }
+
+  /* ── NAV ── */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 100;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 28px 60px;
+    background: linear-gradient(to bottom, rgba(10,10,10,0.95) 0%, transparent 100%);
+    transition: background 0.4s;
+  }
+  nav.scrolled { background: rgba(10,10,10,0.97); }
+
+  .nav-logo {
+    font-family: var(--serif);
+    font-size: 22px;
+    font-weight: 300;
+    letter-spacing: 0.05em;
+    color: var(--cream);
+    text-decoration: none;
+  }
+  .nav-logo span { color: var(--gold); font-style: italic; }
+
+  .nav-links {
+    display: flex;
+    gap: 44px;
+    list-style: none;
+  }
+  .nav-links a {
+    font-size: 10px;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--silver);
+    text-decoration: none;
+    transition: color 0.3s;
+    position: relative;
+  }
+  .nav-links a::after {
+    content: '';
+    position: absolute;
+    bottom: -4px; left: 0;
+    width: 0; height: 1px;
+    background: var(--gold);
+    transition: width 0.3s ease;
+  }
+  .nav-links a:hover { color: var(--cream); }
+  .nav-links a:hover::after { width: 100%; }
+
+  .nav-book {
+    font-size: 10px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--gold);
+    text-decoration: none;
+    border: 1px solid var(--gold);
+    padding: 10px 24px;
+    transition: all 0.3s;
+  }
+  .nav-book:hover {
+    background: var(--gold);
+    color: var(--ink);
+  }
+
+  /* ── HERO ── */
+  .hero {
+    height: 100vh;
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+  }
+
+  .hero-bg {
+    position: absolute;
+    inset: 0;
+    background:
+      radial-gradient(ellipse 80% 60% at 70% 40%, rgba(201,169,110,0.08) 0%, transparent 60%),
+      radial-gradient(ellipse 60% 80% at 20% 70%, rgba(201,169,110,0.04) 0%, transparent 50%),
+      linear-gradient(160deg, #0a0a0a 0%, #151410 40%, #0d0c0a 100%);
+  }
+
+  /* Geometric lines decoration */
+  .hero-lines {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+  }
+  .hero-lines::before {
+    content: '';
+    position: absolute;
+    top: 15%; left: 50%;
+    width: 1px; height: 60vh;
+    background: linear-gradient(to bottom, transparent, rgba(201,169,110,0.3), transparent);
+    animation: lineReveal 2s ease forwards;
+  }
+  .hero-lines::after {
+    content: '';
+    position: absolute;
+    top: 50%; left: 0;
+    width: 100%; height: 1px;
+    background: linear-gradient(to right, transparent, rgba(201,169,110,0.12), transparent);
+  }
+  @keyframes lineReveal {
+    from { transform: scaleY(0); }
+    to { transform: scaleY(1); }
+  }
+
+  /* Photo mosaic behind hero text */
+  .hero-photos {
+    position: absolute;
+    inset: 0;
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    grid-template-rows: repeat(2, 1fr);
+    gap: 2px;
+    opacity: 0.18;
+  }
+  .hero-photos .photo-cell {
+    overflow: hidden;
+    position: relative;
+  }
+  .hero-photos .photo-cell::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: var(--ink);
+  }
+  .photo-cell { background-size: cover; background-position: center; }
+  .pc1 { background-color: #1a1510; background-image: linear-gradient(135deg, #1a1510, #2a2015); }
+  .pc2 { background-color: #151a10; background-image: linear-gradient(135deg, #0d0d12, #1a1520); }
+  .pc3 { background-color: #1a1015; background-image: linear-gradient(135deg, #1a1510, #0d0d0d); }
+  .pc4 { background-color: #10151a; background-image: linear-gradient(135deg, #12100d, #1e1a14); }
+  .pc5 { background-color: #0d120d; background-image: linear-gradient(135deg, #1a1015, #151015); }
+  .pc6 { background-color: #1a1515; background-image: linear-gradient(135deg, #0d0d0d, #1a1510); }
+  .pc7 { background-color: #12150d; background-image: linear-gradient(135deg, #10150a, #1a1515); }
+  .pc8 { background-color: #0d0d12; background-image: linear-gradient(135deg, #151510, #0d1015); }
+
+  .hero-content {
+    position: relative;
+    z-index: 2;
+    text-align: center;
+    animation: heroIn 1.4s ease forwards;
+  }
+  @keyframes heroIn {
+    from { opacity: 0; transform: translateY(30px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .hero-eyebrow {
+    font-size: 10px;
+    letter-spacing: 0.35em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 28px;
+    display: block;
+  }
+
+  .hero-title {
+    font-family: var(--serif);
+    font-size: clamp(64px, 10vw, 130px);
+    font-weight: 300;
+    line-height: 0.9;
+    letter-spacing: -0.01em;
+    color: var(--white);
+    margin-bottom: 8px;
+  }
+  .hero-title em {
+    display: block;
+    font-style: italic;
+    color: var(--bone);
+    font-size: 0.7em;
+  }
+
+  .hero-subtitle {
+    font-size: 11px;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: var(--silver);
+    margin: 32px 0 52px;
+  }
+
+  .hero-cta {
+    display: inline-flex;
+    align-items: center;
+    gap: 16px;
+    font-size: 10px;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: var(--gold);
+    text-decoration: none;
+    transition: gap 0.3s;
+  }
+  .hero-cta::after {
+    content: '';
+    display: block;
+    width: 40px; height: 1px;
+    background: var(--gold);
+    transition: width 0.3s;
+  }
+  .hero-cta:hover { gap: 24px; }
+  .hero-cta:hover::after { width: 60px; }
+
+  .hero-scroll {
+    position: absolute;
+    bottom: 40px;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+    font-size: 9px;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: var(--ash);
+    z-index: 2;
+    animation: fadeIn 2s 1s ease forwards;
+    opacity: 0;
+  }
+  .hero-scroll-line {
+    width: 1px; height: 50px;
+    background: linear-gradient(to bottom, var(--ash), transparent);
+    animation: scrollLine 2s ease-in-out infinite;
+  }
+  @keyframes scrollLine {
+    0%, 100% { transform: scaleY(1) translateY(0); opacity: 1; }
+    50% { transform: scaleY(0.5) translateY(10px); opacity: 0.3; }
+  }
+  @keyframes fadeIn {
+    to { opacity: 1; }
+  }
+
+  /* ── DIVIDER ── */
+  .divider {
+    display: flex;
+    align-items: center;
+    gap: 24px;
+    padding: 0 60px;
+    margin: 0;
+  }
+  .divider-line { flex: 1; height: 1px; background: var(--smoke); }
+  .divider-ornament {
+    font-family: var(--serif);
+    font-size: 20px;
+    color: var(--gold);
+    font-style: italic;
+  }
+
+  /* ── ABOUT ── */
+  .about {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0;
+    padding: 120px 0;
+  }
+
+  .about-visual {
+    position: relative;
+    padding: 40px;
+  }
+  .about-frame {
+    aspect-ratio: 3/4;
+    background: linear-gradient(145deg, #1a1710 0%, #201e18 40%, #161412 100%);
+    position: relative;
+    overflow: hidden;
+    border: 1px solid var(--smoke);
+  }
+  .about-frame::before {
+    content: '';
+    position: absolute;
+    inset: 20px;
+    border: 1px solid rgba(201,169,110,0.2);
+    pointer-events: none;
+    z-index: 1;
+  }
+  .about-frame-inner {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: var(--serif);
+    font-size: 120px;
+    color: rgba(201,169,110,0.06);
+    letter-spacing: -0.05em;
+  }
+  .about-badge {
+    position: absolute;
+    bottom: 60px;
+    right: 20px;
+    width: 100px; height: 100px;
+    background: var(--gold);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    text-align: center;
+    z-index: 2;
+  }
+  .about-badge-num {
+    font-family: var(--serif);
+    font-size: 28px;
+    font-weight: 600;
+    color: var(--ink);
+    line-height: 1;
+  }
+  .about-badge-text {
+    font-size: 8px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--charcoal);
+    font-weight: 500;
+    margin-top: 2px;
+  }
+
+  .about-content {
+    padding: 60px 80px 60px 60px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+  }
+  .section-label {
+    font-size: 9px;
+    letter-spacing: 0.35em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 20px;
+    display: block;
+  }
+  .section-title {
+    font-family: var(--serif);
+    font-size: clamp(36px, 4vw, 56px);
+    font-weight: 300;
+    line-height: 1.1;
+    color: var(--white);
+    margin-bottom: 28px;
+  }
+  .section-title em { font-style: italic; color: var(--bone); }
+
+  .about-text {
+    font-size: 13px;
+    line-height: 2;
+    color: var(--silver);
+    margin-bottom: 16px;
+    font-weight: 300;
+  }
+
+  .about-stats {
+    display: flex;
+    gap: 48px;
+    margin-top: 48px;
+    padding-top: 40px;
+    border-top: 1px solid var(--smoke);
+  }
+  .stat-num {
+    font-family: var(--serif);
+    font-size: 44px;
+    font-weight: 300;
+    color: var(--gold);
+    line-height: 1;
+    display: block;
+  }
+  .stat-label {
+    font-size: 9px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--ash);
+    margin-top: 6px;
+    display: block;
+  }
+
+  /* ── PORTFOLIO ── */
+  .portfolio {
+    padding: 100px 60px;
+  }
+
+  .portfolio-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    margin-bottom: 64px;
+  }
+
+  .portfolio-filters {
+    display: flex;
+    gap: 4px;
+  }
+  .filter-btn {
+    font-size: 9px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--silver);
+    background: none;
+    border: 1px solid transparent;
+    padding: 8px 18px;
+    cursor: none;
+    transition: all 0.3s;
+  }
+  .filter-btn:hover, .filter-btn.active {
+    color: var(--gold);
+    border-color: var(--gold);
+  }
+
+  .portfolio-grid {
+    display: grid;
+    grid-template-columns: repeat(12, 1fr);
+    grid-template-rows: auto;
+    gap: 12px;
+  }
+
+  .port-item {
+    overflow: hidden;
+    position: relative;
+    background: var(--charcoal);
+    cursor: none;
+  }
+  .port-item:nth-child(1) { grid-column: span 7; grid-row: span 2; }
+  .port-item:nth-child(2) { grid-column: span 5; aspect-ratio: 4/3; }
+  .port-item:nth-child(3) { grid-column: span 5; aspect-ratio: 4/3; }
+  .port-item:nth-child(4) { grid-column: span 4; aspect-ratio: 3/4; }
+  .port-item:nth-child(5) { grid-column: span 4; aspect-ratio: 3/4; }
+  .port-item:nth-child(6) { grid-column: span 4; aspect-ratio: 3/4; }
+
+  .port-img {
+    width: 100%; height: 100%;
+    min-height: 300px;
+    object-fit: cover;
+    transition: transform 0.8s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+    display: block;
+  }
+  .port-item:hover .port-img { transform: scale(1.06); }
+
+  /* Placeholder gradient images */
+  .port-img {
+    background-size: cover;
+    background-position: center;
+  }
+  .pi1 { background: linear-gradient(135deg, #1a1510 0%, #2d2418 30%, #1a1510 60%, #221d15 100%); min-height: 500px; }
+  .pi2 { background: linear-gradient(225deg, #12100d 0%, #1e1a14 50%, #151210 100%); }
+  .pi3 { background: linear-gradient(45deg, #0d0d0d 0%, #1a1818 40%, #141214 100%); }
+  .pi4 { background: linear-gradient(180deg, #1a1510 0%, #0d0c0a 100%); }
+  .pi5 { background: linear-gradient(135deg, #151410 0%, #201e1a 60%, #0d0c0a 100%); }
+  .pi6 { background: linear-gradient(225deg, #1a1515 0%, #141010 50%, #0d0a0a 100%); }
+
+  /* Gold shimmer on hover for placeholder images */
+  .port-item::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(135deg, rgba(201,169,110,0.03), rgba(201,169,110,0.08), transparent);
+    z-index: 1;
+    opacity: 0;
+    transition: opacity 0.5s;
+  }
+  .port-item:hover::before { opacity: 1; }
+
+  .port-overlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(to top, rgba(0,0,0,0.85) 0%, transparent 50%);
+    z-index: 2;
+    opacity: 0;
+    transition: opacity 0.4s ease;
+    display: flex;
+    align-items: flex-end;
+    padding: 32px;
+  }
+  .port-item:hover .port-overlay { opacity: 1; }
+  .port-meta { }
+  .port-tag {
+    font-size: 8px;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: var(--gold);
+    display: block;
+    margin-bottom: 6px;
+  }
+  .port-name {
+    font-family: var(--serif);
+    font-size: 22px;
+    font-weight: 300;
+    color: var(--white);
+  }
+
+  /* ── SERVICES ── */
+  .services {
+    padding: 120px 60px;
+    background: var(--obsidian);
+  }
+  .services-header { text-align: center; margin-bottom: 80px; }
+
+  .services-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2px;
+  }
+  .service-card {
+    padding: 56px 48px;
+    background: var(--ink);
+    border: 1px solid var(--smoke);
+    position: relative;
+    overflow: hidden;
+    transition: border-color 0.3s;
+  }
+  .service-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 2px;
+    background: var(--gold);
+    transform: scaleX(0);
+    transition: transform 0.4s ease;
+    transform-origin: left;
+  }
+  .service-card:hover { border-color: var(--smoke); }
+  .service-card:hover::before { transform: scaleX(1); }
+
+  .service-num {
+    font-family: var(--serif);
+    font-size: 60px;
+    font-weight: 300;
+    color: rgba(201,169,110,0.12);
+    line-height: 1;
+    margin-bottom: 28px;
+    display: block;
+  }
+  .service-icon {
+    width: 40px; height: 1px;
+    background: var(--gold);
+    margin-bottom: 28px;
+    display: block;
+  }
+  .service-title {
+    font-family: var(--serif);
+    font-size: 26px;
+    font-weight: 300;
+    color: var(--white);
+    margin-bottom: 16px;
+  }
+  .service-desc {
+    font-size: 12px;
+    line-height: 1.9;
+    color: var(--silver);
+    margin-bottom: 32px;
+  }
+  .service-price {
+    font-family: var(--serif);
+    font-size: 13px;
+    color: var(--gold);
+    letter-spacing: 0.05em;
+  }
+
+  /* ── TESTIMONIALS ── */
+  .testimonials {
+    padding: 120px 60px;
+    position: relative;
+    overflow: hidden;
+  }
+  .testimonials::before {
+    content: '\201C';
+    position: absolute;
+    top: 40px; left: 40px;
+    font-family: var(--serif);
+    font-size: 400px;
+    color: rgba(201,169,110,0.03);
+    line-height: 1;
+    pointer-events: none;
+  }
+
+  .testimonials-inner {
+    max-width: 760px;
+    margin: 0 auto;
+    text-align: center;
+  }
+  .testimonial-slide { display: none; }
+  .testimonial-slide.active { display: block; animation: fadeSlide 0.6s ease; }
+  @keyframes fadeSlide {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  .testimonial-text {
+    font-family: var(--serif);
+    font-size: clamp(20px, 2.5vw, 30px);
+    font-weight: 300;
+    font-style: italic;
+    line-height: 1.6;
+    color: var(--bone);
+    margin-bottom: 40px;
+  }
+  .testimonial-author {
+    font-size: 9px;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 4px;
+    display: block;
+  }
+  .testimonial-wedding {
+    font-size: 11px;
+    color: var(--ash);
+    display: block;
+  }
+
+  .testimonial-dots {
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+    margin-top: 48px;
+  }
+  .dot {
+    width: 24px; height: 1px;
+    background: var(--smoke);
+    cursor: none;
+    transition: background 0.3s, width 0.3s;
+  }
+  .dot.active { background: var(--gold); width: 40px; }
+
+  /* ── CONTACT ── */
+  .contact {
+    padding: 120px 60px;
+    background: var(--obsidian);
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 100px;
+  }
+  .contact-info { }
+  .contact-intro {
+    font-size: 13px;
+    line-height: 2;
+    color: var(--silver);
+    margin-bottom: 56px;
+    font-weight: 300;
+  }
+  .contact-details { display: flex; flex-direction: column; gap: 32px; }
+  .contact-item { display: flex; gap: 24px; align-items: flex-start; }
+  .contact-icon {
+    width: 40px; height: 40px;
+    border: 1px solid var(--smoke);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    color: var(--gold);
+    font-size: 14px;
+  }
+  .contact-item-label {
+    font-size: 9px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--ash);
+    margin-bottom: 4px;
+    display: block;
+  }
+  .contact-item-value {
+    font-size: 13px;
+    color: var(--cream);
+    text-decoration: none;
+    transition: color 0.3s;
+  }
+  .contact-item-value:hover { color: var(--gold); }
+
+  .contact-social {
+    margin-top: 48px;
+    padding-top: 40px;
+    border-top: 1px solid var(--smoke);
+    display: flex;
+    gap: 16px;
+    flex-wrap: wrap;
+  }
+  .social-link {
+    font-size: 9px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--silver);
+    text-decoration: none;
+    border: 1px solid var(--smoke);
+    padding: 10px 20px;
+    transition: all 0.3s;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .social-link:hover { color: var(--gold); border-color: var(--gold); }
+
+  .contact-form { }
+  .form-group {
+    margin-bottom: 28px;
+    position: relative;
+  }
+  .form-label {
+    font-size: 9px;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--ash);
+    display: block;
+    margin-bottom: 10px;
+  }
+  .form-input, .form-textarea {
+    width: 100%;
+    background: transparent;
+    border: none;
+    border-bottom: 1px solid var(--smoke);
+    padding: 10px 0;
+    font-family: var(--sans);
+    font-size: 13px;
+    font-weight: 300;
+    color: var(--cream);
+    outline: none;
+    transition: border-color 0.3s;
+    cursor: none;
+  }
+  .form-input:focus, .form-textarea:focus { border-color: var(--gold); }
+  .form-textarea { resize: none; height: 100px; }
+  .form-input::placeholder, .form-textarea::placeholder { color: var(--ash); font-size: 12px; }
+
+  .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+
+  .form-submit {
+    display: inline-flex;
+    align-items: center;
+    gap: 16px;
+    background: none;
+    border: 1px solid var(--gold);
+    color: var(--gold);
+    font-family: var(--sans);
+    font-size: 10px;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    padding: 18px 40px;
+    cursor: none;
+    transition: all 0.3s;
+    margin-top: 16px;
+    width: 100%;
+    justify-content: center;
+  }
+  .form-submit:hover {
+    background: var(--gold);
+    color: var(--ink);
+  }
+  .form-submit::after {
+    content: '→';
+    transition: transform 0.3s;
+  }
+  .form-submit:hover::after { transform: translateX(6px); }
+
+  /* ── FOOTER ── */
+  footer {
+    background: var(--ink);
+    border-top: 1px solid var(--smoke);
+    padding: 48px 60px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 24px;
+  }
+  .footer-logo {
+    font-family: var(--serif);
+    font-size: 18px;
+    color: var(--cream);
+    text-decoration: none;
+  }
+  .footer-logo span { color: var(--gold); font-style: italic; }
+  .footer-copy {
+    font-size: 10px;
+    color: var(--ash);
+    letter-spacing: 0.1em;
+  }
+  .footer-links {
+    display: flex;
+    gap: 32px;
+    list-style: none;
+  }
+  .footer-links a {
+    font-size: 9px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--ash);
+    text-decoration: none;
+    transition: color 0.3s;
+  }
+  .footer-links a:hover { color: var(--gold); }
+
+  /* Scroll reveal */
+  .reveal {
+    opacity: 0;
+    transform: translateY(40px);
+    transition: opacity 0.8s ease, transform 0.8s ease;
+  }
+  .reveal.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  @media (max-width: 900px) {
+    nav { padding: 24px 30px; }
+    .nav-links { display: none; }
+    .about { grid-template-columns: 1fr; }
+    .portfolio-grid { grid-template-columns: repeat(2, 1fr); }
+    .port-item:nth-child(n) { grid-column: span 1; aspect-ratio: 4/3 !important; }
+    .services-grid { grid-template-columns: 1fr; }
+    .contact { grid-template-columns: 1fr; gap: 60px; }
+    .portfolio, .services, .testimonials, .contact { padding: 80px 30px; }
+    footer { padding: 32px 30px; flex-direction: column; text-align: center; }
+  }
+</style>
+</head>
+<body>
+
+<div class="cursor" id="cursor"></div>
+<div class="cursor-ring" id="cursorRing"></div>
+
+<!-- NAV -->
+<nav id="nav">
+  <a href="#" class="nav-logo">Jacobs <span>Studios</span></a>
+  <ul class="nav-links">
+    <li><a href="#portfolio">Portfolio</a></li>
+    <li><a href="#services">Services</a></li>
+    <li><a href="#about">About</a></li>
+    <li><a href="#testimonials">Stories</a></li>
+  </ul>
+  <a href="#contact" class="nav-book">Book a Session</a>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-lines"></div>
+  <div class="hero-photos">
+    <div class="photo-cell pc1"></div>
+    <div class="photo-cell pc2"></div>
+    <div class="photo-cell pc3"></div>
+    <div class="photo-cell pc4"></div>
+    <div class="photo-cell pc5"></div>
+    <div class="photo-cell pc6"></div>
+    <div class="photo-cell pc7"></div>
+    <div class="photo-cell pc8"></div>
+  </div>
+  <div class="hero-content">
+    <span class="hero-eyebrow">Weddings · Funerals · Corporate Events &amp; More</span>
+    <h1 class="hero-title">
+      Jacobs<br>
+      <em>Studios</em>
+    </h1>
+    <p class="hero-subtitle">Every moment deserves to be remembered forever</p>
+    <a href="#portfolio" class="hero-cta">View Our Work</a>
+  </div>
+  <div class="hero-scroll">
+    <div class="hero-scroll-line"></div>
+    Scroll
+  </div>
+</section>
+
+<!-- DIVIDER -->
+<div class="divider" style="padding-top:80px; padding-bottom:80px;">
+  <div class="divider-line"></div>
+  <div class="divider-ornament">✦</div>
+  <div class="divider-line"></div>
+</div>
+
+<!-- ABOUT -->
+<section class="about reveal" id="about">
+  <div class="about-visual">
+    <div class="about-frame">
+      <div class="about-frame-inner">JS</div>
+      <div class="about-badge">
+        <span class="about-badge-num">10+</span>
+        <span class="about-badge-text">Years<br>of Art</span>
+      </div>
+    </div>
+  </div>
+  <div class="about-content">
+    <span class="section-label">Our Story</span>
+    <h2 class="section-title">More Than<br><em>Photographs</em></h2>
+    <p class="about-text">
+      At Jacobs Studios, we believe every event — whether a joyful celebration or a solemn farewell — carries moments that deserve to live forever. We bring the same dedication, sensitivity, and artistry to every occasion we are trusted to capture.
+    </p>
+    <p class="about-text">
+      From the grandeur of weddings and the dignity of funerals, to the energy of corporate events, birthday parties, and cultural celebrations — our lenses tell the full story of your life's most significant chapters.
+    </p>
+    <div class="about-stats">
+      <div>
+        <span class="stat-num">1,200+</span>
+        <span class="stat-label">Events Shot</span>
+      </div>
+      <div>
+        <span class="stat-num">8</span>
+        <span class="stat-label">Event Types</span>
+      </div>
+      <div>
+        <span class="stat-num">100%</span>
+        <span class="stat-label">Satisfaction</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- DIVIDER -->
+<div class="divider">
+  <div class="divider-line"></div>
+  <div class="divider-ornament">✦</div>
+  <div class="divider-line"></div>
+</div>
+
+<!-- PORTFOLIO -->
+<section class="portfolio reveal" id="portfolio">
+  <div class="portfolio-header">
+    <div>
+      <span class="section-label">Selected Work</span>
+      <h2 class="section-title" style="margin-bottom:0;">The <em>Gallery</em></h2>
+    </div>
+    <div class="portfolio-filters">
+      <button class="filter-btn active" onclick="setFilter(this, 'all')">All</button>
+      <button class="filter-btn" onclick="setFilter(this, 'wedding')">Weddings</button>
+      <button class="filter-btn" onclick="setFilter(this, 'funeral')">Funerals</button>
+      <button class="filter-btn" onclick="setFilter(this, 'corporate')">Corporate</button>
+      <button class="filter-btn" onclick="setFilter(this, 'events')">Events</button>
+    </div>
+  </div>
+  <div class="portfolio-grid">
+    <div class="port-item">
+      <div class="port-img pi1" style="min-height:500px;display:flex;align-items:center;justify-content:center;">
+        <svg width="60" height="60" viewBox="0 0 60 60" fill="none" style="opacity:0.15"><circle cx="30" cy="30" r="29" stroke="#c9a96e" stroke-width="0.5"/><path d="M30 15 L30 45 M15 30 L45 30" stroke="#c9a96e" stroke-width="0.5"/></svg>
+      </div>
+      <div class="port-overlay">
+        <div class="port-meta">
+          <span class="port-tag">Wedding · Accra, Ghana</span>
+          <div class="port-name">Mensah Wedding</div>
+        </div>
+      </div>
+    </div>
+    <div class="port-item">
+      <div class="port-img pi2" style="height:100%;min-height:220px;display:flex;align-items:center;justify-content:center;">
+        <svg width="40" height="40" viewBox="0 0 60 60" fill="none" style="opacity:0.15"><circle cx="30" cy="30" r="29" stroke="#c9a96e" stroke-width="0.5"/><path d="M30 15 L30 45 M15 30 L45 30" stroke="#c9a96e" stroke-width="0.5"/></svg>
+      </div>
+      <div class="port-overlay">
+        <div class="port-meta">
+          <span class="port-tag">Corporate Event</span>
+          <div class="port-name">Annual Gala 2024</div>
+        </div>
+      </div>
+    </div>
+    <div class="port-item">
+      <div class="port-img pi3" style="height:100%;min-height:220px;display:flex;align-items:center;justify-content:center;">
+        <svg width="40" height="40" viewBox="0 0 60 60" fill="none" style="opacity:0.15"><circle cx="30" cy="30" r="29" stroke="#c9a96e" stroke-width="0.5"/><path d="M30 15 L30 45 M15 30 L45 30" stroke="#c9a96e" stroke-width="0.5"/></svg>
+      </div>
+      <div class="port-overlay">
+        <div class="port-meta">
+          <span class="port-tag">Funeral · With Dignity</span>
+          <div class="port-name">A Life Celebrated</div>
+        </div>
+      </div>
+    </div>
+    <div class="port-item">
+      <div class="port-img pi4" style="height:100%;min-height:300px;display:flex;align-items:center;justify-content:center;">
+        <svg width="40" height="40" viewBox="0 0 60 60" fill="none" style="opacity:0.15"><circle cx="30" cy="30" r="29" stroke="#c9a96e" stroke-width="0.5"/><path d="M30 15 L30 45 M15 30 L45 30" stroke="#c9a96e" stroke-width="0.5"/></svg>
+      </div>
+      <div class="port-overlay">
+        <div class="port-meta">
+          <span class="port-tag">Wedding · Cape Coast</span>
+          <div class="port-name">Acheampong Ceremony</div>
+        </div>
+      </div>
+    </div>
+    <div class="port-item">
+      <div class="port-img pi5" style="height:100%;min-height:300px;display:flex;align-items:center;justify-content:center;">
+        <svg width="40" height="40" viewBox="0 0 60 60" fill="none" style="opacity:0.15"><circle cx="30" cy="30" r="29" stroke="#c9a96e" stroke-width="0.5"/><path d="M30 15 L30 45 M15 30 L45 30" stroke="#c9a96e" stroke-width="0.5"/></svg>
+      </div>
+      <div class="port-overlay">
+        <div class="port-meta">
+          <span class="port-tag">Birthday · Kumasi</span>
+          <div class="port-name">40th Celebration</div>
+        </div>
+      </div>
+    </div>
+    <div class="port-item">
+      <div class="port-img pi6" style="height:100%;min-height:300px;display:flex;align-items:center;justify-content:center;">
+        <svg width="40" height="40" viewBox="0 0 60 60" fill="none" style="opacity:0.15"><circle cx="30" cy="30" r="29" stroke="#c9a96e" stroke-width="0.5"/><path d="M30 15 L30 45 M15 30 L45 30" stroke="#c9a96e" stroke-width="0.5"/></svg>
+      </div>
+      <div class="port-overlay">
+        <div class="port-meta">
+          <span class="port-tag">Corporate · Product Launch</span>
+          <div class="port-name">Brand Evening 2025</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section class="services reveal" id="services">
+  <div class="services-header">
+    <span class="section-label">What We Offer</span>
+    <h2 class="section-title">Our <em>Services</em></h2>
+  </div>
+
+  <!-- Event types strip -->
+  <div style="display:flex;flex-wrap:wrap;justify-content:center;gap:12px;margin-bottom:60px;">
+    <span style="font-size:9px;letter-spacing:0.2em;text-transform:uppercase;color:var(--gold);border:1px solid rgba(201,169,110,0.3);padding:8px 20px;">Weddings</span>
+    <span style="font-size:9px;letter-spacing:0.2em;text-transform:uppercase;color:var(--silver);border:1px solid var(--smoke);padding:8px 20px;">Funerals &amp; Memorials</span>
+    <span style="font-size:9px;letter-spacing:0.2em;text-transform:uppercase;color:var(--silver);border:1px solid var(--smoke);padding:8px 20px;">Corporate Events</span>
+    <span style="font-size:9px;letter-spacing:0.2em;text-transform:uppercase;color:var(--silver);border:1px solid var(--smoke);padding:8px 20px;">Birthday Parties</span>
+    <span style="font-size:9px;letter-spacing:0.2em;text-transform:uppercase;color:var(--silver);border:1px solid var(--smoke);padding:8px 20px;">Naming Ceremonies</span>
+    <span style="font-size:9px;letter-spacing:0.2em;text-transform:uppercase;color:var(--silver);border:1px solid var(--smoke);padding:8px 20px;">Graduations</span>
+    <span style="font-size:9px;letter-spacing:0.2em;text-transform:uppercase;color:var(--silver);border:1px solid var(--smoke);padding:8px 20px;">Religious Events</span>
+    <span style="font-size:9px;letter-spacing:0.2em;text-transform:uppercase;color:var(--silver);border:1px solid var(--smoke);padding:8px 20px;">Conferences &amp; Galas</span>
+  </div>
+
+  <div class="services-grid">
+    <div class="service-card">
+      <span class="service-num">01</span>
+      <span class="service-icon"></span>
+      <h3 class="service-title">Essential Coverage</h3>
+      <p class="service-desc">Half-day photography coverage for intimate events — funerals, naming ceremonies, small gatherings. Delivered with care, discretion, and a fully edited gallery within 7 days.</p>
+      <span class="service-price">From GHS 1,500</span>
+    </div>
+    <div class="service-card">
+      <span class="service-num">02</span>
+      <span class="service-icon"></span>
+      <h3 class="service-title">Full Event Package</h3>
+      <p class="service-desc">Full-day coverage with two photographers for weddings, corporate events, and major celebrations. Up to 10 hours, 500+ edited images, same-day preview gallery, and highlight video.</p>
+      <span class="service-price">From GHS 5,500</span>
+    </div>
+    <div class="service-card">
+      <span class="service-num">03</span>
+      <span class="service-icon"></span>
+      <h3 class="service-title">The Jacobs Premium</h3>
+      <p class="service-desc">Our complete, all-inclusive package. Full-day coverage, drone aerial shots, cinematic film, premium photo album, canvas prints, and priority editing. Available for all event types.</p>
+      <span class="service-price">From GHS 12,000</span>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section class="testimonials reveal" id="testimonials">
+  <span class="section-label" style="display:block;text-align:center;margin-bottom:20px;">Client Stories</span>
+  <h2 class="section-title" style="text-align:center;margin-bottom:80px;">What Our <em>Clients Say</em></h2>
+  <div class="testimonials-inner">
+    <div class="testimonial-slide active" id="t0">
+      <p class="testimonial-text">"Jacobs Studios captured our wedding day beyond anything we imagined. Every laugh, every tear — preserved perfectly. We relive that day every time we open our album."</p>
+      <span class="testimonial-author">Kofi &amp; Abena Asante</span>
+      <span class="testimonial-wedding">Wedding · Accra, October 2024</span>
+    </div>
+    <div class="testimonial-slide" id="t1">
+      <p class="testimonial-text">"We were worried about having a photographer at my father's funeral, but Jacobs Studios was so respectful and discreet. The images they gave us are among the most treasured things our family owns."</p>
+      <span class="testimonial-author">The Owusu Family</span>
+      <span class="testimonial-wedding">Funeral Coverage · Kumasi, 2024</span>
+    </div>
+    <div class="testimonial-slide" id="t2">
+      <p class="testimonial-text">"We hired Jacobs Studios for our company's annual gala. The professionalism and quality were outstanding. Every guest, every moment of the evening was documented beautifully. Highly recommended."</p>
+      <span class="testimonial-author">Ama Darko, Events Manager</span>
+      <span class="testimonial-wedding">Corporate Gala · Accra, March 2025</span>
+    </div>
+    <div class="testimonial-dots">
+      <div class="dot active" onclick="goTo(0)"></div>
+      <div class="dot" onclick="goTo(1)"></div>
+      <div class="dot" onclick="goTo(2)"></div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="contact reveal" id="contact">
+  <div class="contact-info">
+    <span class="section-label">Get In Touch</span>
+    <h2 class="section-title" style="margin-bottom:28px;">Book <em>Jacobs Studios</em></h2>
+    <p class="contact-intro">Whether you are planning a wedding, a corporate event, a funeral, or any special occasion — Jacobs Studios is ready to serve you with excellence. Reach out today for a free consultation and let us tell your story.</p>
+
+    <div class="contact-details">
+      <div class="contact-item">
+        <div class="contact-icon">✉</div>
+        <div>
+          <span class="contact-item-label">Email</span>
+          <a href="mailto:info@jacobsstudios.com" class="contact-item-value">info@jacobsstudios.com</a>
+        </div>
+      </div>
+      <div class="contact-item">
+        <div class="contact-icon">✆</div>
+        <div>
+          <span class="contact-item-label">Phone / WhatsApp</span>
+          <a href="tel:+233244000000" class="contact-item-value">+233 244 000 000</a>
+        </div>
+      </div>
+      <div class="contact-item">
+        <div class="contact-icon">◎</div>
+        <div>
+          <span class="contact-item-label">Studio</span>
+          <span class="contact-item-value">Accra, Ghana</span>
+        </div>
+      </div>
+      <div class="contact-item">
+        <div class="contact-icon">◷</div>
+        <div>
+          <span class="contact-item-label">Availability</span>
+          <span class="contact-item-value">Mon – Sat, 8am – 7pm GMT</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="contact-social">
+      <a href="https://instagram.com" target="_blank" class="social-link">
+        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="5"/><circle cx="17.5" cy="6.5" r="0.8" fill="currentColor"/></svg>
+        Instagram
+      </a>
+      <a href="https://facebook.com" target="_blank" class="social-link">
+        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M18 2h-3a4 4 0 0 0-4 4v3H8v4h3v8h4v-8h3l1-4h-4V6a1 1 0 0 1 1-1h3z"/></svg>
+        Facebook
+      </a>
+      <a href="https://wa.me/233244000000" target="_blank" class="social-link">
+        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
+        WhatsApp
+      </a>
+      <a href="https://tiktok.com" target="_blank" class="social-link">
+        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M9 12a4 4 0 1 0 4 4V4a5 5 0 0 0 5 5"/></svg>
+        TikTok
+      </a>
+    </div>
+  </div>
+
+  <div class="contact-form">
+    <span class="section-label">Send a Message</span>
+    <div class="form-row">
+      <div class="form-group">
+        <label class="form-label">Your Name</label>
+        <input type="text" class="form-input" placeholder="Full name">
+      </div>
+      <div class="form-group">
+        <label class="form-label">Phone Number</label>
+        <input type="text" class="form-input" placeholder="+233 ...">
+      </div>
+    </div>
+    <div class="form-group">
+      <label class="form-label">Email Address</label>
+      <input type="email" class="form-input" placeholder="your@email.com">
+    </div>
+    <div class="form-row">
+      <div class="form-group">
+        <label class="form-label">Type of Event</label>
+        <select class="form-input" style="cursor:none;-webkit-appearance:none;background:transparent;">
+          <option value="" disabled selected style="background:#1c1c1e;">Select event type</option>
+          <option style="background:#1c1c1e;">Wedding</option>
+          <option style="background:#1c1c1e;">Funeral / Memorial</option>
+          <option style="background:#1c1c1e;">Corporate Event</option>
+          <option style="background:#1c1c1e;">Birthday Party</option>
+          <option style="background:#1c1c1e;">Naming Ceremony</option>
+          <option style="background:#1c1c1e;">Graduation</option>
+          <option style="background:#1c1c1e;">Religious Event</option>
+          <option style="background:#1c1c1e;">Conference / Gala</option>
+          <option style="background:#1c1c1e;">Other</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label class="form-label">Event Date</label>
+        <input type="text" class="form-input" placeholder="dd / mm / yyyy">
+      </div>
+    </div>
+    <div class="form-group">
+      <label class="form-label">Venue / Location</label>
+      <input type="text" class="form-input" placeholder="City or venue name">
+    </div>
+    <div class="form-group">
+      <label class="form-label">Tell Us About Your Event</label>
+      <textarea class="form-textarea" placeholder="Describe your event and what you would like captured..."></textarea>
+    </div>
+    <button class="form-submit" onclick="handleSubmit(event)">Send Message</button>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <a href="#" class="footer-logo">Jacobs <span>Studios</span></a>
+  <p class="footer-copy">© 2026 Jacobs Studios · Accra, Ghana · All rights reserved</p>
+  <ul class="footer-links">
+    <li><a href="#portfolio">Portfolio</a></li>
+    <li><a href="#services">Services</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</footer>
+
+<script>
+  // Custom cursor
+  const cursor = document.getElementById('cursor');
+  const ring = document.getElementById('cursorRing');
+  let mx = 0, my = 0, rx = 0, ry = 0;
+  document.addEventListener('mousemove', e => { mx = e.clientX; my = e.clientY; });
+  function animateCursor() {
+    cursor.style.left = mx + 'px'; cursor.style.top = my + 'px';
+    rx += (mx - rx) * 0.12; ry += (my - ry) * 0.12;
+    ring.style.left = rx + 'px'; ring.style.top = ry + 'px';
+    requestAnimationFrame(animateCursor);
+  }
+  animateCursor();
+  document.querySelectorAll('a, button').forEach(el => {
+    el.addEventListener('mouseenter', () => { cursor.style.transform = 'translate(-50%,-50%) scale(2.5)'; ring.style.transform = 'translate(-50%,-50%) scale(1.5)'; ring.style.borderColor = 'rgba(201,169,110,0.8)'; });
+    el.addEventListener('mouseleave', () => { cursor.style.transform = 'translate(-50%,-50%) scale(1)'; ring.style.transform = 'translate(-50%,-50%) scale(1)'; ring.style.borderColor = 'rgba(201,169,110,0.5)'; });
+  });
+
+  // Nav scroll effect
+  window.addEventListener('scroll', () => {
+    document.getElementById('nav').classList.toggle('scrolled', window.scrollY > 60);
+  });
+
+  // Scroll reveal
+  const observer = new IntersectionObserver(entries => {
+    entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); observer.unobserve(e.target); } });
+  }, { threshold: 0.1 });
+  document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+  // Testimonial slider
+  let current = 0;
+  function goTo(n) {
+    document.getElementById('t' + current).classList.remove('active');
+    document.querySelectorAll('.dot')[current].classList.remove('active');
+    current = n;
+    document.getElementById('t' + current).classList.add('active');
+    document.querySelectorAll('.dot')[current].classList.add('active');
+  }
+  setInterval(() => goTo((current + 1) % 3), 5500);
+
+  // Portfolio filter
+  function setFilter(btn, cat) {
+    document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+  }
+
+  // Form submit
+  function handleSubmit(e) {
+    e.preventDefault();
+    const btn = e.target;
+    btn.textContent = 'Message Sent — We\'ll Be In Touch';
+    btn.style.background = 'var(--gold)';
+    btn.style.color = 'var(--ink)';
+    setTimeout(() => { btn.textContent = ''; btn.innerHTML = 'Send Another Message'; btn.style.background = ''; btn.style.color = 'var(--gold)'; }, 4000);
+  }
+</script>
+</body>
+</html>
